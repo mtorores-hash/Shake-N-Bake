@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shake-n-Bake · Pi INT1 pinout</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#14212e;font:16px/1.5 system-ui,sans-serif}
+    main{max-width:1450px;margin:auto;padding:24px}h1{margin:0 0 6px}p{margin:0 0 1rem}a{color:#175e9a}
+    .pinout-scroll{overflow:auto;border:1px solid #c9d6df;border-radius:12px;background:white}
+    figure{margin:0;min-width:850px;position:relative;aspect-ratio:1524/844}
+    img{display:block;width:100%;height:100%;position:absolute;inset:0}
+    .mark{position:absolute;transform:translate(-50%,-50%);width:2%;height:3.6%;border:3px solid #1465a5;border-radius:50%;box-shadow:0 0 0 2px white;pointer-events:none}
+    .port{position:absolute;transform:translateY(-50%);background:#103a5d;color:white;border:1px solid white;border-radius:5px;padding:1px 5px;font-weight:700;font-size:clamp(10px,1.08vw,15px);white-space:nowrap}
+    .pin-one{position:absolute;transform:translate(-50%,-50%);outline:3px solid #175e9a;border:1px solid white;width:1.15%;height:2.05%;border-radius:50%}
+    table{margin-top:1rem;border-collapse:collapse;width:100%;max-width:640px;background:white}caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+    th,td{text-align:left;padding:.35rem .75rem;border-bottom:1px solid #d9e2e9}td strong{color:#12558a}
+    .image-export .back,.image-export #pin-table{display:none}
+    .image-export body{background:#fff}.image-export main{padding-top:17px}
+    @media print{main{padding:0}figure{min-width:0}.port{print-color-adjust:exact}}
+  </style>
+</head>
+<body><main>
+  <p class="back"><a href="index.html">← Workspace</a></p>
+  <h1>Raspberry Pi 4B · INT1 pinout</h1>
+  <p>Look down at the board with the USB and Ethernet ports at the bottom and the GPIO header on the right. Pin&nbsp;1 is at the top of the header, on the column closer to the center of the board.</p>
+  <div class="pinout-scroll"><figure id="diagram" aria-label="40-pin Raspberry Pi header with Shake-n-Bake INT1 connections overlaid">
+    <img src="pi-header-reference.png" alt="Top view of the Pi and full 40-pin GPIO header, with physical pin numbers and alternate functions">
+    <span class="pin-one" style="left:28.2%;top:22.0%" aria-hidden="true"></span>
+  </figure></div>
+  <table id="pin-table"><caption>Connect each sensor’s INT1 wire to its Pi header pin</caption>
+    <thead><tr><th>Mux port</th><th>Physical pin</th><th>BCM GPIO</th></tr></thead><tbody></tbody>
+  </table>
+</main>
+<script>
+  if(location.hash==='#image') document.documentElement.classList.add('image-export');
+  const connections = [
+    ['00',11,17,1019,284], ['01',13,27,1019,318], ['02',15,22,1019,352], ['03',16,23,1051,352],
+    ['04',18,24,1051,386], ['05',22,25,1051,453], ['06',29,5,1019,588], ['07',31,6,1019,622],
+  ];
+  const diagram=document.getElementById('diagram');
+  const body=document.querySelector('#pin-table tbody');
+  for (const [port,pin,gpio,x,y] of connections) {
+    for (const [className,left,label] of [['mark',x,''],['port',pin%2===1?635:1374,'MUX '+port]]) {
+      const mark=document.createElement('span');
+      mark.className=className;
+      mark.style.left=(100*left/1524)+'%';
+      mark.style.top=(100*y/844)+'%';
+      mark.textContent=label;
+      mark.setAttribute('aria-hidden','true');
+      diagram.append(mark);
+    }
+    const row=body.insertRow();
+    for (const value of [port,pin,'GPIO'+gpio]) row.insertCell().textContent=value;
+  }
+</script>
+</body></html>
+

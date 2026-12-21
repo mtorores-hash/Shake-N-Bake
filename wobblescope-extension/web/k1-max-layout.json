@@ -1,0 +1,99 @@
+{
+  "id": "k1-max-r04-cad",
+  "name": "K1 Max",
+  "coordinate_frame": {
+    "axes": "X right, Y rear, Z up",
+    "units": "mm",
+    "origin": "Leote exterior CAD origin",
+    "source_transform": "[X,Y,Z] = [sourceX,-sourceZ,sourceY]"
+  },
+  "coordinate_source": "cad_nominal",
+  "provenance": {
+    "source": "cad/r04/sensor_carrier.py",
+    "sha256": "e7061a5e7113c3dab5087582d96737f176b25da33a0c5806497b5786c306500b",
+    "reference": "R04 chip component reference center: local u=28.5,v=0,w=6.1 left / 6.4 right; station placements from station() and sites",
+    "limitation": "Nominal component reference, not surveyed die centers or installed coordinates"
+  },
+  "sensors": [
+    {
+      "id": "S01",
+      "location_id": "U-FL",
+      "position_mm": [
+        -223.6,
+        -221,
+        174
+      ],
+      "coordinate_source": "cad_nominal"
+    },
+    {
+      "id": "S02",
+      "location_id": "U-FR",
+      "position_mm": [
+        223.6,
+        -221,
+        174
+      ],
+      "coordinate_source": "cad_nominal"
+    },
+    {
+      "id": "S03",
+      "location_id": "U-RR",
+      "position_mm": [
+        223.6,
+        221,
+        174
+      ],
+      "coordinate_source": "cad_nominal"
+    },
+    {
+      "id": "S04",
+      "location_id": "B-FL",
+      "position_mm": [
+        -223.6,
+        -221,
+        -210
+      ],
+      "coordinate_source": "cad_nominal"
+    },
+    {
+      "id": "S05",
+      "location_id": "B-FR",
+      "position_mm": [
+        223.6,
+        -221,
+        -210
+      ],
+      "coordinate_source": "cad_nominal"
+    },
+    {
+      "id": "S06",
+      "location_id": "B-RR",
+      "position_mm": [
+        223.6,
+        221,
+        -210
+      ],
+      "coordinate_source": "cad_nominal"
+    },
+    {
+      "id": "S07",
+      "location_id": "M-FL",
+      "position_mm": [
+        -223.6,
+        -221,
+        -18
+      ],
+      "coordinate_source": "cad_nominal"
+    },
+    {
+      "id": "S08",
+      "location_id": "M-RR",
+      "position_mm": [
+        223.6,
+        221,
+        -18
+      ],
+      "coordinate_source": "cad_nominal"
+    }
+  ]
+}
