@@ -83,7 +83,7 @@ python -m unittest discover -s wobblescope-extension -v
 ## Links
 
 - **Build guide, wiring & BOM:** https://aimaketech.com/makes/shake-n-bake/
-- **3D-printable mounts:** Printables *(link added at release)*
+- **3D-printable mounts:** https://www.printables.com/model/1971022
 - **YouTube video:** https://youtu.be/hJWzMS8R2Do
 
 ## License
